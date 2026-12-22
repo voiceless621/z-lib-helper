@@ -315,7 +315,15 @@
     try {
       const data = await api('/api/download', {
         method: 'POST',
-        body: { token: book.token, title: book.title, author: book.author, extension: book.extension },
+        body: {
+          token: book.token,
+          bookId: book.id,
+          bookHash: book.hash,
+          sourceQuery: state.lastQuery,
+          title: book.title,
+          author: book.author,
+          extension: book.extension,
+        },
       });
       label.textContent = '已加入';
       state.jobs.set(data.job.id, data.job);
@@ -408,7 +416,7 @@
     } else if (job.status === 'failed') {
       r.percent.textContent = job.percent !== null && job.bytesDownloaded > 0 ? `${Math.floor(job.percent)}%` : '已中断';
       r.bytes.textContent = job.bytesDownloaded > 0 ? `已下载 ${fmtBytes(job.bytesDownloaded)}` : '';
-      r.speed.textContent = '点击重试会获取新地址';
+      r.speed.textContent = '重试会刷新下载链接';
       r.eta.textContent = '';
     } else if (job.status === 'canceled') {
       r.percent.textContent = '已取消';
@@ -521,7 +529,7 @@
       const data = await api(`/api/jobs/${encodeURIComponent(id)}/${action}`, { method: 'POST' });
       if (data.job) {
         applyJobs([data.job, ...Array.from(state.jobs.values()).filter((j) => j.id !== data.job.id)]);
-        toast(action === 'cancel' ? '下载已取消，临时文件已清理' : '已重新获取临时地址并开始下载');
+        toast(action === 'cancel' ? '下载已取消，临时文件已清理' : '正在刷新下载链接并重试');
       }
       scheduleJobsPoll(300);
     } catch (err) {

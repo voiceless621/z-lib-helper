@@ -12,7 +12,7 @@ const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(APP_DIR, 'public');
 const DOWNLOAD_DIR = path.join(APP_DIR, '下载');
 const LOG_DIR = path.join(APP_DIR, 'logs');
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const args = new Set(process.argv.slice(2));
 let PORT = Number(process.env.ZLIB_HELPER_PORT) || 37621;
 if (!Number.isInteger(PORT) || PORT < 1024 || PORT > 65535) PORT = 37621;
@@ -86,7 +86,7 @@ async function serveStatic(res, pathname) {
     const stat = await fsp.stat(file);
     if (!stat.isFile()) throw new Error('not file');
     const ext = path.extname(file).toLowerCase();
-    const cache = ext === '.html' ? 'no-cache' : 'public, max-age=3600';
+    const cache = ['.html', '.js', '.css'].includes(ext) ? 'no-cache' : 'public, max-age=3600';
     res.writeHead(200, securityHeaders({
       'Content-Type': MIME[ext] || 'application/octet-stream',
       'Content-Length': stat.size,
