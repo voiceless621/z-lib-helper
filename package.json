@@ -1,0 +1,26 @@
+{
+  "name": "z-lib-helper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private, local-first reading desk for searching and downloading e-books through an installed Z-Library desktop client.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs --open",
+    "check": "node --check server.mjs && node --check lib/cdp.mjs && node --check lib/downloads.mjs && node --check lib/parser.mjs && node --check lib/system.mjs && node --check public/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voiceless621/z-lib-helper.git"
+  },
+  "keywords": [
+    "z-library",
+    "e-books",
+    "electron",
+    "local-first",
+    "windows"
+  ]
+}

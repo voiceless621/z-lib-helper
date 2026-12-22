@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0f5146">
+  <title>Z-Lib 小工具 · 把想读的书，一键带回家</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Z-Lib 小工具首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+            <path d="M9 11.5C14.2 10.3 19.3 11.6 24 15.1C28.7 11.6 33.8 10.3 39 11.5V35.4C33.8 34.2 28.7 35.5 24 39C19.3 35.5 14.2 34.2 9 35.4V11.5Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M24 15.4V38.4M15 18.6C17.1 18.5 19 19 20.5 19.8M15 23.8C17.1 23.7 19 24.2 20.5 25M15 29C17.1 28.9 19 29.4 20.5 30.2M33 18.6C30.9 18.5 29 19 27.5 19.8M33 23.8C30.9 23.7 29 24.2 27.5 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Z-Lib 小工具</strong>
+          <small>PRIVATE READING DESK</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button class="status-pill is-waking" id="statusPill" type="button" title="查看暖通道状态">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">正在连接暖通道…</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="打开设置" title="设置">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4.04v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.5 15a1.7 1.7 0 0 0-1.56-1.03H3v-4.04h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.86-2.86.06.06A1.7 1.7 0 0 0 9 4.5a1.7 1.7 0 0 0 1.03-1.56V3h4.04v.09A1.7 1.7 0 0 0 15.1 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.5 9c.25.61.84 1.02 1.5 1.03V14h-.09A1.7 1.7 0 0 0 19.4 15Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="heroTitle">
+      <svg class="hero-art" viewBox="0 0 340 260" fill="none" aria-hidden="true">
+        <circle cx="184" cy="126" r="108" stroke="currentColor" stroke-opacity=".16" stroke-width="1.2"/>
+        <circle cx="184" cy="126" r="84" stroke="currentColor" stroke-opacity=".11" stroke-width="1.2" stroke-dasharray="3 7"/>
+        <path d="M55 200C93 192 130 197 170 218C210 197 247 192 285 200V103C247 95 210 100 170 121C130 100 93 95 55 103V200Z" fill="#0B332D" fill-opacity=".55" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M170 121V218" stroke="currentColor" stroke-width="2"/>
+        <path d="M76 124C97 122 116 127 142 138M76 145C97 143 116 148 142 159M76 166C97 164 116 169 142 180M198 138C224 127 243 122 264 124M198 159C224 148 243 143 264 145M198 180C224 169 243 164 264 166" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity=".75"/>
+        <path d="M170 121V84" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M170 90L195 97L170 107V90Z" fill="#E9B65E"/>
+        <path d="M217 48L221 59L232 63L221 67L217 78L213 67L202 63L213 59L217 48Z" fill="#F4CF88"/>
+        <path d="M104 57L106.5 64L113.5 66.5L106.5 69L104 76L101.5 69L94.5 66.5L101.5 64L104 57Z" fill="#F4CF88" fill-opacity=".75"/>
+        <circle cx="259" cy="63" r="3.5" fill="#F4CF88" fill-opacity=".7"/>
+        <circle cx="117" cy="94" r="2" fill="#F4CF88" fill-opacity=".55"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span></span>你的私人电子书取书台</p>
+        <h2 id="heroTitle">想读的书，<em>一键到手。</em></h2>
+        <p class="hero-sub">搜索、预览格式、下载进度，都在这里。官方客户端在身后安静地接通书库。</p>
+      </div>
+      <form class="search-shell" id="searchForm" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16L21 21"/>
+        </svg>
+        <input id="searchInput" name="q" type="search" maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="输入书名、作者或 ISBN…" aria-label="搜索书名、作者或 ISBN">
+        <button class="search-btn" id="searchBtn" type="submit">
+          <span class="search-btn-label">找书</span>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+      <div class="quick-row" aria-label="推荐搜索词">
+        <span>试试</span>
+        <button type="button" class="chip" data-q="马克思">马克思</button>
+        <button type="button" class="chip" data-q="心理学">心理学</button>
+        <button type="button" class="chip" data-q="Python">Python</button>
+        <button type="button" class="chip" data-q="经济学">经济学</button>
+      </div>
+    </section>
+
+    <div class="notice" id="notice" role="alert" hidden>
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <div class="notice-copy"><strong id="noticeTitle">出了点小状况</strong><span id="noticeText"></span></div>
+      <button type="button" class="notice-action" id="noticeAction">重试</button>
+      <button type="button" class="notice-close" id="noticeClose" aria-label="关闭提示">×</button>
+    </div>
+
+    <div class="workspace">
+      <section class="results-panel" aria-labelledby="resultsTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">DISCOVER</p>
+            <h3 id="resultsTitle">书架待命</h3>
+          </div>
+          <div class="results-meta" id="resultsMeta">输入关键词，开始找书</div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <svg class="empty-art" viewBox="0 0 210 150" fill="none" aria-hidden="true">
+            <ellipse cx="105" cy="132" rx="76" ry="9" fill="#18312D" fill-opacity=".07"/>
+            <path d="M39 116C61 110 83 112 105 124C127 112 149 110 171 116V45C149 39 127 41 105 53C83 41 61 39 39 45V116Z" fill="#FFFDF8" stroke="#173E36" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M105 53V124" stroke="#173E36" stroke-width="2.4"/>
+            <path d="M52 58C66 57 79 60 94 67M52 72C66 71 79 74 94 81M52 86C66 85 79 88 94 95M116 67C131 60 144 57 158 58M116 81C131 74 144 71 158 72M116 95C131 88 144 85 158 86" stroke="#DBB36B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M105 50V28" stroke="#173E36" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M105 31L125 37L105 45V31Z" fill="#D95D46"/>
+            <path d="M167 23L170 31L178 34L170 37L167 45L164 37L156 34L164 31L167 23Z" fill="#E4B35C"/>
+            <path d="M35 21L37.2 27L43.2 29.2L37.2 31.4L35 37.4L32.8 31.4L26.8 29.2L32.8 27L35 21Z" fill="#E4B35C" fill-opacity=".75"/>
+            <circle cx="183" cy="68" r="3" fill="#D95D46" fill-opacity=".75"/>
+          </svg>
+          <h4>从一本书开始</h4>
+          <p>在上方输入书名、作者或 ISBN。<br>我们会把找到的书，整齐地陈列在这里。</p>
+          <div class="empty-features">
+            <span>封面与格式</span><span>文件大小</span><span>一键下载</span>
+          </div>
+        </div>
+
+        <div class="loading-state" id="loadingState" hidden aria-label="正在搜索">
+          <div class="search-progress"><span class="search-progress-dot"></span><span id="searchStage">正在连接暖通道…</span></div>
+          <div class="skeleton-grid" aria-hidden="true">
+            <div class="skeleton-card"><i></i><div><b></b><em></em><em></em><span></span></div></div>
+            <div class="skeleton-card"><i></i><div><b></b><em></em><em></em><span></span></div></div>
+            <div class="skeleton-card"><i></i><div><b></b><em></em><em></em><span></span></div></div>
+            <div class="skeleton-card"><i></i><div><b></b><em></em><em></em><span></span></div></div>
+            <div class="skeleton-card"><i></i><div><b></b><em></em><em></em><span></span></div></div>
+            <div class="skeleton-card"><i></i><div><b></b><em></em><em></em><span></span></div></div>
+          </div>
+        </div>
+
+        <div class="book-grid" id="bookGrid" hidden></div>
+        <div class="no-results" id="noResults" hidden>
+          <div class="no-results-mark">?</div>
+          <h4>没有找到这本书</h4>
+          <p id="noResultsText">换个关键词试试：书名可以少写几个字，或改用作者名搜索。</p>
+          <button type="button" class="ghost-btn" id="clearSearchBtn">清空关键词</button>
+        </div>
+      </section>
+
+      <aside class="queue-panel" aria-labelledby="queueTitle">
+        <div class="queue-head">
+          <div>
+            <p class="section-kicker">DOWNLOADS</p>
+            <h3 id="queueTitle">下载队列 <span class="count-badge" id="queueCount">0</span></h3>
+          </div>
+          <button class="text-btn" id="openFolderTop" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5H9L11 8H18.5A2 2 0 0 1 20.5 10V17A2 2 0 0 1 18.5 19H5.5A2 2 0 0 1 3.5 17V7.5Z"/></svg>
+            打开文件夹
+          </button>
+        </div>
+        <div class="queue-empty" id="queueEmpty">
+          <svg viewBox="0 0 150 112" width="132" fill="none" aria-hidden="true">
+            <ellipse cx="76" cy="98" rx="54" ry="7" fill="#18312D" fill-opacity=".07"/>
+            <rect x="34" y="39" width="76" height="18" rx="5" transform="rotate(-5 34 39)" fill="#E6B968"/>
+            <rect x="38" y="56" width="72" height="18" rx="5" fill="#2B776A"/>
+            <rect x="30" y="74" width="82" height="19" rx="5" fill="#D95D46"/>
+            <path d="M47 82H71M45 64H74M49 47H78" stroke="#FFF9EE" stroke-opacity=".72" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M106 28V48M101 39L106 48L111 39" stroke="#173E36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="42" cy="24" r="3" fill="#E4B35C"/>
+            <path d="M119 14L121 19L126 21L121 23L119 28L117 23L112 21L117 19L119 14Z" fill="#D95D46" fill-opacity=".72"/>
+          </svg>
+          <h4>还没有下载任务</h4>
+          <p>找到想读的书，点一下「下载」<br>进度和速度会实时显示在这里。</p>
+        </div>
+        <div class="jobs-list" id="jobsList" aria-live="polite"></div>
+        <div class="queue-foot">
+          <span class="local-tag"><i></i>仅在本机运行</span>
+          <span>直连临时地址 · 不占暖通道带宽</span>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-foot">
+      <span>Z-Lib 小工具 <b>v1.0</b></span>
+      <span class="foot-dot">·</span>
+      <span>由本机官方客户端提供暖通道</span>
+      <span class="foot-spacer"></span>
+      <span id="footerDir" title="下载保存位置"></span>
+    </footer>
+  </main>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="section-kicker">PREFERENCES</p>
+        <h3 id="settingsTitle">小工具设置</h3>
+      </div>
+      <button class="icon-btn dark" id="settingsClose" type="button" aria-label="关闭设置">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="setting-card channel-card">
+        <div class="channel-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11.5C11 10 16 12.4 16 12.4C16 12.4 21 10 26 11.5V24.5C21 23 16 25.5 16 25.5C16 25.5 11 23 6 24.5V11.5Z"/><path d="M16 12.4V25.5"/></svg>
+        </div>
+        <div class="setting-copy">
+          <strong>官方暖通道</strong>
+          <span id="dialogChannel">正在检查连接…</span>
+          <small id="dialogOrigin"></small>
+        </div>
+        <button class="mini-btn" id="wakeBtn" type="button">唤醒</button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-copy">
+          <strong>开机自动待命</strong>
+          <span>登录 Windows 后在后台启动，打开网页就能找书。</span>
+        </div>
+        <button class="switch" id="autostartToggle" type="button" role="switch" aria-checked="false" aria-label="开机自动待命"><span></span></button>
+      </div>
+      <div class="setting-row path-row">
+        <div class="setting-copy">
+          <strong>下载保存位置</strong>
+          <code id="dialogDir">正在读取…</code>
+        </div>
+        <button class="mini-btn" id="dialogOpenFolder" type="button">打开</button>
+      </div>
+      <div class="dialog-tip">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11V16M12 8V8.2"/></svg>
+        <p>官方客户端只需保持登录；搜索和下载由它在本机完成。下载失败或取消后，点「重试」会重新获取临时地址并从头下载。</p>
+      </div>
+      <button class="quit-btn" id="quitBtn" type="button">退出小工具（官方客户端保持运行）</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
